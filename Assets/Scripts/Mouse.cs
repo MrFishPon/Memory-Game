@@ -10,7 +10,7 @@ public class Mouse : MonoBehaviour
 
     [SerializeField] GameLogic gameLogic;
 
-    private Color32 defaultColor;
+    private Color32 defaultColor;//prosto color32
 
 
 
