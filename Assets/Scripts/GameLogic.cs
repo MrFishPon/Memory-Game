@@ -5,12 +5,12 @@ public class GameLogic : MonoBehaviour
 {
     [SerializeField] float cooldown = 2;
 
-    private string[] color_set = { "green", "yelow", "blue", "red" };
+    private string[] color_set = { "green", "yellow", "blue", "red" };
     private List<string> colors = new List<string>();
     private List<string> random_colors = new List<string>();
     private GameState gameState = GameState.start;
-    private int countColor = 1;
     
+
     public void HandleClick(string name)
     {
 
@@ -22,36 +22,21 @@ public class GameLogic : MonoBehaviour
     }
     private void Update()
     {
-        switch (gameState)
-        {
-
-            case GameState.genColor:
-                for (int i = 0; i < countColor; i++)
-                {
-
-                    int random = Random.Range(0, color_set.Length);
-
-                    random_colors.Add(color_set[random]);
-
-                }
-                countColor++;
-                gameState = GameState.showColor;
-                StartCoroutine(ChangeColor(random_colors));
-                break;
-            case GameState.showColor:
-                break;
+        
 
 
 
-        }
+        
     }
     IEnumerator ChangeColor(List<string> colors) 
     {
 
 
-
+        gameState = GameState.showColor;
         foreach (string color in colors) 
         {
+
+
 
             Debug.Log("color");
 
@@ -63,24 +48,37 @@ public class GameLogic : MonoBehaviour
 
             
 
-
         }
+        gameState = GameState.waitColor;
 
        
-    
     }
 
+    private void GenerateColor() 
+    {
+        gameState = GameState.genColor;
 
+        int random = Random.Range(0, color_set.Length);
+
+        random_colors.Add(color_set[random]);
+
+
+    }
 
     public void HandleStart() 
     {
 
+        if (gameState == GameState.showColor || gameState == GameState.genColor) 
+        {
+            return;
+        }
 
-        gameState = GameState.genColor;
-        
-        Debug.Log("start");
-        
-       
+        GenerateColor();
+
+        StartCoroutine(ChangeColor(random_colors));
+
+
+
     }
 
 }
